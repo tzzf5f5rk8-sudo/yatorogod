@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <title>Что приготовить?</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">shilinar</div>
+      <h1>Что приготовить?</h1>
+      <p>Всё из легкодоступных продуктов ⚞`⎚⩊⎚´⚟</p>
+    </header>
+
+    <form class="panel" action="{{ url_for('find_recipe') }}" method="post">
+      <section>
+        <div class="section-heading">
+          <div>
+            <span class="step-label">ШАГ 1</span>
+            <h2>Доступные ингридиенты</h2>
+          </div>
+          <span class="hint">Можно выбрать несколько</span>
+        </div>
+        <div class="product-grid">
+          {% for product in products %}
+          <label class="product-option">
+            <input type="checkbox" name="ingredients" value="{{ product.key }}"
+              {% if product.key in selected_products %}checked{% endif %}>
+            <span class="product-emoji">{{ product.emoji }}</span>
+            <span>{{ product.label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="time-section">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">ШАГ 2</span>
+            <h2>Сколько свободного времени?</h2>
+          </div>
+        </div>
+        <div class="time-options">
+          <label class="time-option">
+            <input type="radio" name="time_limit" value="15" {% if selected_time == "15" %}checked{% endif %}>
+            <span><strong> До 15 минут</strong><small>Когда нужно что-то быстрое</small></span>
+          </label>
+          <label class="time-option">
+            <input type="radio" name="time_limit" value="30" {% if selected_time == "30" %}checked{% endif %}>
+            <span><strong> До 30 минут</strong><small>Если есть чуть больше времени</small></span>
+          </label>
+        </div>
+      </section>
+
+      <button class="primary-button" type="submit">Подобрать рецепт <span>→</span></button>
+      <p class="form-note">Подбираем только те блюда, для которых отмечены все необходимые продукты</p>
+    </form>
+    <footer></footer>
+  </main>
+</body>
+</html>
